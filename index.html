@@ -1,0 +1,229 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find your perfect rental space in Nairobi. House Hunter connects landlords and tenants across Kenya."
+    />
+    <title>House Hunter — Find Your Perfect Space in Nairobi</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">House Hunter</span>
+          </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html" class="active">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-login.html" class="nav-login">Login</a>
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            class="nav-wa"
+            rel="noopener"
+            >💬 WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Find Your Perfect Space in Nairobi</h1>
+        <p class="hero-sub">
+          Search thousands of residential &amp; commercial properties across
+          Kenya's capital.
+        </p>
+        <form class="hero-search" id="heroSearch">
+          <input
+            type="text"
+            name="location"
+            placeholder="Location (e.g. Westlands, Kilimani)"
+            aria-label="Location"
+          />
+          <select name="type" aria-label="Property type">
+            <option value="">All Types</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+        <div class="hero-ctas">
+          <a href="listings.html" class="btn-primary">Browse Listings</a>
+          <a href="post-property.html" class="btn-secondary"
+            >List Your Property</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number" id="statListings" data-count="0">0</span>
+          <span class="stat-label">Total Listings</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statLocations" data-count="0">0</span>
+          <span class="stat-label">Locations Covered</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statLandlords" data-count="0">0</span>
+          <span class="stat-label">Landlords Registered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="hiw-grid">
+        <div class="hiw-step">
+          <span class="hiw-number">1</span>
+          <span class="hiw-icon">📝</span>
+          <h3>Post</h3>
+          <p>
+            Landlords list their vacant properties in minutes with photos, rent,
+            and location.
+          </p>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-number">2</span>
+          <span class="hiw-icon">🔍</span>
+          <h3>Browse</h3>
+          <p>
+            Tenants search, filter, and compare properties across Nairobi's best
+            neighborhoods.
+          </p>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-number">3</span>
+          <span class="hiw-icon">💬</span>
+          <h3>Connect</h3>
+          <p>
+            Message landlords directly on WhatsApp to view, negotiate, and move
+            in.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED LISTINGS ===== -->
+    <section class="featured-section">
+      <div class="featured-header">
+        <h2>Featured Properties</h2>
+        <a href="listings.html" class="link-arrow">View all →</a>
+      </div>
+      <div class="featured-grid" id="featuredGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+      <h2>What Our Users Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "House Hunter made it so easy to find a beautiful apartment in
+            Kilimani. The WhatsApp integration meant I could chat with the
+            landlord right away."
+          </p>
+          <span class="testimonial-author">— Grace M., Tenant</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "I listed my commercial space in Westlands and had 3 serious
+            enquiries within 24 hours. The dashboard makes tenant management a
+            breeze."
+          </p>
+          <span class="testimonial-author">— James K., Landlord</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>
+            "As a first-time renter in Nairobi, I appreciated the clear filters
+            and honest listings. Found my dream studio in Ngong Road."
+          </p>
+          <span class="testimonial-author">— Faith W., Tenant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">House Hunter</span>
+          <p class="footer-tagline">
+            Kenya's trusted rental marketplace — connecting landlords and
+            tenants since 2025.
+          </p>
+        </div>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-register.html">Register</a>
+          <a href="landlord-login.html">Login</a>
+        </nav>
+        <div class="footer-wa">
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+            >💬 WhatsApp Us</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 House Hunter. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Seed data if empty
+        if (typeof seedData === "function") {
+          seedData();
+        }
+        // Render featured listings
+        if (typeof renderFeatured === "function") {
+          renderFeatured();
+        }
+        // Animate stats
+        if (typeof animateStats === "function") {
+          animateStats();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!-- property.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="View full property details, photos, rent, and landlord contact information. Connect instantly on WhatsApp."
+    />
+    <title>Property Details — House Hunter</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">House Hunter</span>
+          </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-login.html" class="nav-login">Login</a>
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            class="nav-wa"
+            rel="noopener"
+            >💬 WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="property-page" id="propertyPage">
+      <div class="property-container">
+        <a href="#" class="back-link" id="backLink">← Back to Listings</a>
+        <div id="propertyContent">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="relatedSection">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">House Hunter</span>
+          <p class="footer-tagline">
+            Kenya's trusted rental marketplace — connecting landlords and
+            tenants since 2025.
+          </p>
+        </div>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-register.html">Register</a>
+          <a href="landlord-login.html">Login</a>
+        </nav>
+        <div class="footer-wa">
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+            >💬 WhatsApp Us</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 House Hunter. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/property.js"></script>
+  </body>
+</html>

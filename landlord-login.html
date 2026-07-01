@@ -1,0 +1,125 @@
+<!-- landlord-login.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Log in to your House Hunter landlord account to manage listings, tenants, and enquiries."
+    />
+    <title>Login — House Hunter</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">House Hunter</span>
+          </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-login.html" class="active nav-login">Login</a>
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            class="nav-wa"
+            rel="noopener"
+            >💬 WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="auth-page">
+      <div class="auth-card">
+        <h1>Welcome Back</h1>
+        <p class="auth-sub">Log in to manage your properties and tenants.</p>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+            <span class="error-text" id="loginEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+            <span class="error-text" id="loginPasswordError"></span>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%">
+            Log In
+          </button>
+          <p class="auth-switch">
+            Don't have an account? <a href="landlord-register.html">Register</a>
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">House Hunter</span>
+          <p class="footer-tagline">
+            Kenya's trusted rental marketplace — connecting landlords and
+            tenants since 2025.
+          </p>
+        </div>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-register.html">Register</a>
+          <a href="landlord-login.html">Login</a>
+        </nav>
+        <div class="footer-wa">
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+            >💬 WhatsApp Us</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 House Hunter. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

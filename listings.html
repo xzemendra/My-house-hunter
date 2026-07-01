@@ -1,0 +1,208 @@
+<!-- listings.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse all rental properties in Nairobi — residential and commercial. Filter by location, price, type, and more."
+    />
+    <title>Listings — House Hunter</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">House Hunter</span>
+          </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html">Home</a>
+          <a href="listings.html" class="active">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-login.html" class="nav-login">Login</a>
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            class="nav-wa"
+            rel="noopener"
+            >💬 WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="listings-page">
+      <div class="listings-layout">
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar" id="filterSidebar">
+          <div class="filter-header">
+            <h3>Filters</h3>
+            <button
+              class="filter-close"
+              id="filterClose"
+              aria-label="Close filters"
+            >
+              ✕
+            </button>
+          </div>
+          <form id="filterForm">
+            <div class="filter-group">
+              <label>Property Type</label>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="type" value="" checked />
+                  All</label
+                >
+                <label
+                  ><input type="radio" name="type" value="Residential" />
+                  Residential</label
+                >
+                <label
+                  ><input type="radio" name="type" value="Commercial" />
+                  Commercial</label
+                >
+              </div>
+            </div>
+            <div class="filter-group">
+              <label for="filterLocation">Location</label>
+              <select id="filterLocation" name="location">
+                <option value="">All Locations</option>
+              </select>
+            </div>
+            <div class="filter-group filter-range">
+              <label>Rent (KES)</label>
+              <div class="range-inputs">
+                <input
+                  type="number"
+                  id="filterMinRent"
+                  name="minRent"
+                  placeholder="Min"
+                  min="0"
+                />
+                <span>—</span>
+                <input
+                  type="number"
+                  id="filterMaxRent"
+                  name="maxRent"
+                  placeholder="Max"
+                  min="0"
+                />
+              </div>
+            </div>
+            <div class="filter-group" id="bedroomGroup">
+              <label for="filterBedrooms">Bedrooms</label>
+              <select id="filterBedrooms" name="bedrooms">
+                <option value="">Any</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Status</label>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="status" value="vacant" checked />
+                  Vacant Only</label
+                >
+                <label><input type="radio" name="status" value="" /> All</label>
+              </div>
+            </div>
+            <div class="filter-actions">
+              <button type="submit" class="btn-primary" style="width: 100%">
+                Apply Filters
+              </button>
+              <button type="reset" class="btn-ghost" id="filterClear">
+                Clear
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- RESULTS -->
+        <section class="listings-results">
+          <div class="results-toolbar">
+            <button class="btn-filter-toggle" id="filterToggle">
+              ☰ Filters
+            </button>
+            <span class="results-count" id="resultsCount"
+              >Showing 0 properties</span
+            >
+            <div class="sort-group">
+              <label for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: Low–High</option>
+                <option value="price-high">Price: High–Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="listings-grid" id="listingsGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="empty-state" id="emptyState" style="display: none">
+            <span class="empty-emoji">🔍</span>
+            <h3>No properties match your filters</h3>
+            <p>Try adjusting your search criteria or clear all filters.</p>
+            <button class="btn-secondary" id="emptyClear">Clear Filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">House Hunter</span>
+          <p class="footer-tagline">
+            Kenya's trusted rental marketplace — connecting landlords and
+            tenants since 2025.
+          </p>
+        </div>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-register.html">Register</a>
+          <a href="landlord-login.html">Login</a>
+        </nav>
+        <div class="footer-wa">
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+            >💬 WhatsApp Us</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 House Hunter. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/listings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+<!-- dashboard.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Landlord dashboard — manage your properties, tenants, and listings all in one place."
+    />
+    <title>Dashboard — House Hunter</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🏠</span>
+            <span class="logo-text">House Hunter</span>
+          </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html" class="active">Dashboard</a>
+          <a href="landlord-login.html" class="nav-login">Login</a>
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            class="nav-wa"
+            rel="noopener"
+            >💬 WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="dashboard-page" id="dashboardPage">
+      <div class="dashboard-container">
+        <!-- Welcome Banner -->
+        <div class="dashboard-welcome">
+          <div>
+            <h1>Welcome back, <span id="landlordName">Landlord</span> 👋</h1>
+            <p class="welcome-sub">
+              Here's an overview of your rental portfolio.
+            </p>
+          </div>
+          <button class="btn-secondary" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row" id="statsRow">
+          <div class="stat-item">
+            <span class="stat-number" id="statMyListings">0</span>
+            <span class="stat-label">My Listings</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="statVacant">0</span>
+            <span class="stat-label">Vacant</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="statOccupied">0</span>
+            <span class="stat-label">Occupied</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="statEnquiries">0</span>
+            <span class="stat-label">Total Enquiries</span>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="myProperties">
+            My Properties
+          </button>
+          <button class="tab-btn" data-tab="addProperty">Add Property</button>
+          <button class="tab-btn" data-tab="tenants">Tenants</button>
+        </div>
+
+        <!-- Tab: My Properties -->
+        <div class="tab-content active" id="tabMyProperties">
+          <div id="myPropertiesList">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="empty-state" id="emptyProperties" style="display: none">
+            <span class="empty-emoji">📭</span>
+            <h3>No properties yet</h3>
+            <p>Click "Add Property" to list your first rental.</p>
+          </div>
+        </div>
+
+        <!-- Tab: Add Property -->
+        <div class="tab-content" id="tabAddProperty">
+          <form id="addPropertyForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propTitle">Property Title *</label>
+                <input
+                  type="text"
+                  id="propTitle"
+                  name="title"
+                  placeholder="e.g. Modern 2BR in Kilimani"
+                  required
+                />
+                <span class="error-text" id="propTitleError"></span>
+              </div>
+              <div class="form-group">
+                <label for="propType">Type *</label>
+                <select id="propType" name="type" required>
+                  <option value="">Select type</option>
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                </select>
+                <span class="error-text" id="propTypeError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propLocation">Location *</label>
+                <input
+                  type="text"
+                  id="propLocation"
+                  name="location"
+                  placeholder="e.g. Westlands, Nairobi"
+                  required
+                />
+                <span class="error-text" id="propLocationError"></span>
+              </div>
+              <div class="form-group">
+                <label for="propRent">Rent (KES) *</label>
+                <input
+                  type="number"
+                  id="propRent"
+                  name="rent"
+                  placeholder="e.g. 45000"
+                  required
+                  min="0"
+                />
+                <span class="error-text" id="propRentError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propBedrooms">Bedrooms</label>
+                <input
+                  type="number"
+                  id="propBedrooms"
+                  name="bedrooms"
+                  placeholder="0"
+                  min="0"
+                />
+              </div>
+              <div class="form-group">
+                <label for="propBathrooms">Bathrooms</label>
+                <input
+                  type="number"
+                  id="propBathrooms"
+                  name="bathrooms"
+                  placeholder="0"
+                  min="0"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propSize">Size (sqm)</label>
+                <input
+                  type="number"
+                  id="propSize"
+                  name="size"
+                  placeholder="e.g. 80"
+                  min="0"
+                />
+              </div>
+              <div class="form-group">
+                <label for="propFloor">Floor</label>
+                <input
+                  type="text"
+                  id="propFloor"
+                  name="floor"
+                  placeholder="e.g. 3rd"
+                />
+              </div>
+            </div>
+            <div class="form-row check-row">
+              <div class="form-group check-group">
+                <label
+                  ><input type="checkbox" id="propParking" name="parking" />
+                  Parking</label
+                >
+              </div>
+              <div class="form-group check-group">
+                <label
+                  ><input type="checkbox" id="propFurnished" name="furnished" />
+                  Furnished</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="propDescription">Description *</label>
+              <textarea
+                id="propDescription"
+                name="description"
+                rows="4"
+                placeholder="Describe the property, amenities, and neighborhood..."
+                required
+              ></textarea>
+              <span class="error-text" id="propDescriptionError"></span>
+            </div>
+            <div class="form-group">
+              <label for="propPhoto">Photo URL</label>
+              <input
+                type="url"
+                id="propPhoto"
+                name="photoUrl"
+                placeholder="https://picsum.photos/seed/.../800/500"
+              />
+            </div>
+            <button type="submit" class="btn-primary">Post Property</button>
+          </form>
+        </div>
+
+        <!-- Tab: Tenants -->
+        <div class="tab-content" id="tabTenants">
+          <div id="tenantsList">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="empty-state" id="emptyTenants" style="display: none">
+            <span class="empty-emoji">👤</span>
+            <h3>No tenants yet</h3>
+            <p>When you confirm tenants, they'll appear here.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">House Hunter</span>
+          <p class="footer-tagline">
+            Kenya's trusted rental marketplace — connecting landlords and
+            tenants since 2025.
+          </p>
+        </div>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="post-property.html">Post Property</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="landlord-register.html">Register</a>
+          <a href="landlord-login.html">Login</a>
+        </nav>
+        <div class="footer-wa">
+          <a
+            href="https://wa.me/254700000000"
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+            >💬 WhatsApp Us</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 House Hunter. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
